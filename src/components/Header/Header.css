@@ -1,0 +1,59 @@
+.navigation-bar {
+  width: 100%;
+}
+
+.navigation-bar.dark {
+  border-bottom: 1px solid #5C5C5C;
+}
+
+.navigation-bar.light {
+  border-bottom: 1px solid #C0C0C0;
+}
+
+.navigation-bar > .inner-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.profile-button {
+  height: 30px;
+  width: 30px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: disabled;
+}
+
+.profile-button.light {
+  background-color: #E0E0E0;
+  border: 1px solid #C0C0C0;
+  color: #1E1E1E;
+}
+
+.profile-button.dark {
+  background-color: #3A3A3A ;
+  border: 1px solid #5C5C5C;
+  color: #E0E0E0;
+}
+
+.profile-button > .mock-profile-picture {
+  width: 100%;
+  max-width: 18px;
+  height: 100%;
+  max-height: 18px;
+  border-radius: 15px;
+}
+
+.profile-button.light > .mock-profile-picture{
+  background-color: grey;
+}
+
+.profile-button.dark > .mock-profile-picture {
+  background-color: lightgrey ;
+}

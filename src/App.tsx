@@ -1,44 +1,42 @@
-import { useEffect, useState } from 'react'
-import './App.css'
-
-const determineIfSystemDefaultDark: () => boolean = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches || false
+import { useEffect } from "react";
+import "./App.css";
+import Header from "./components/Header/Header";
+import { getSystemTheme } from "./utils/commonUtils";
+import { setTheme } from "./redux/themeSlice";
+import { useAppDispatch, useAppSelector } from "./redux/hooks";
+import Content from "./components/Content/Content";
 
 function App() {
-  const [darkMode, setDarkMode] = useState(determineIfSystemDefaultDark() ? 'dark' : 'light')
+  const dispatch = useAppDispatch()
+  const theme = useAppSelector(state => state.theme)
 
-  const handleChange = (e) => {
-    setDarkMode(darkMode === 'light' ? 'dark' : 'light')
+  if (window?.matchMedia) {
+    window
+      .matchMedia("(prefers-color-scheme: light)")
+      .addEventListener("change", handleChangeSystemTheme);
+    window
+      .matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", handleChangeSystemTheme);
+  }
+
+  function handleChangeSystemTheme() {
+    dispatch(setTheme(getSystemTheme()));
   }
 
   useEffect(() => {
-    
-    function handleSystemDarkModeChange (result: MediaQueryList, e) {
-      if (result.matches) setDarkMode('light')
-    }
-
-    if (window?.matchMedia) {
-      if (!window?.matchMedia('(prefers-color-scheme: light)')) {
-        window
-          .matchMedia('(prefers-color-scheme: light)')
-          .addEventListener('change', handleSystemDarkModeChange)
-        }
-    }
+    document.body.classList.add(theme.value)
 
     return () => {
-      window.matchMedia('(prefers-color-scheme: light)').removeEventListener('change',handleSystemDarkModeChange)
+      document.body.classList.remove(theme.value)
     }
-  }, [darkMode])
-
-  useEffect(() => {
-    console.log(darkMode)
-  }, [darkMode])
+  }, [theme.value])
 
   return (
     <>
-      <p>Current mode: {darkMode} mode </p>
-      <button onClick={handleChange} >Toggle {darkMode} mode</button>
+      <Header />
+      <Content />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
